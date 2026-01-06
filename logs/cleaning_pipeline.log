@@ -1,0 +1,1325 @@
+2025-12-24 15:58:53 - main - [INFO] - main.py:252 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:160 - ============================================================
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:161 - Iniciando limpieza: MolinaCleaner
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:162 - ============================================================
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:102 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:168 - Ejecutando limpieza...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 15:58:53 - MolinaCleaner - [WARNING] - molina.py:141 - Columnas adicionales encontradas (serán ignoradas): {'Relationship'}
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:149 - Limpiando columnas de fecha...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:183 - Limpiando columnas numéricas...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:213 - Limpiando columnas de texto...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:267 - Limpiando códigos postales...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:289 - Validando integridad de datos...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:320 - Reordenando columnas...
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:332 -   - Columnas ordenadas: 30 estándar
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas adicionales al final: ['Relationship']
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:140 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\raw\cleaned\molina_2025-11-15_dgm_cleaned_20251224_155853.csv
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:141 -   - Filas originales: 85
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:142 -   - Filas finales: 85
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:143 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:178 - ============================================================
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:179 - ✓ Limpieza completada exitosamente
+2025-12-24 15:58:53 - MolinaCleaner - [INFO] - base.py:180 - ============================================================
+
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.17 segundos
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 15:58:53 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 15:58:53 - main - [INFO] - main.py:267 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 16:01:49 - main - [INFO] - main.py:252 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 16:01:49 - MolinaCleaner - [WARNING] - molina.py:141 - Columnas adicionales encontradas (serán ignoradas): {'Relationship'}
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:149 - Limpiando columnas de fecha...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:183 - Limpiando columnas numéricas...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:213 - Limpiando columnas de texto...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:267 - Limpiando códigos postales...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:289 - Validando integridad de datos...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:320 - Reordenando columnas...
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:332 -   - Columnas ordenadas: 30 estándar
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas adicionales al final: ['Relationship']
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_160149.csv
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 16:01:49 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.07 segundos
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 16:01:49 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 16:01:49 - main - [INFO] - main.py:267 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 16:14:42 - main - [INFO] - main.py:252 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_161442.csv
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 16:14:42 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.07 segundos
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 16:14:42 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 16:14:42 - main - [INFO] - main.py:267 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 18:36:15 - main - [ERROR] - main.py:199 - Los siguientes archivos no fueron encontrados:
+2025-12-24 18:36:15 - main - [ERROR] - main.py:201 -   [X] c:\Users\Asus\Desktop\BetterWase\BetterClean\data\raw\cigna_2025-11-15_dgm.csv
+2025-12-24 18:37:09 - main - [INFO] - main.py:261 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 2
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 18:37:09 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 18:37:09 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 18:37:09 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_183709.csv
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 18:37:09 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 18:37:09 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/2] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251224_183709.csv
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 18:37:10 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/2] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 2
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 2
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.76 segundos
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-24 18:37:10 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 18:37:10 - main - [INFO] - main.py:276 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 19:34:24 - main - [INFO] - main.py:270 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 2
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_193424.csv
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:34:24 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/2] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251224_193424.csv
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:34:24 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/2] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 2
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 2
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.50 segundos
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-24 19:34:24 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 19:34:24 - main - [INFO] - main.py:285 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 19:36:59 - main - [ERROR] - main.py:209 - Los siguientes archivos no fueron encontrados:
+2025-12-24 19:36:59 - main - [ERROR] - main.py:211 -   [X] c:\Users\Asus\Desktop\BetterWase\BetterClean\data\raw\anthem_2025-11-15_okm.csv
+2025-12-24 19:37:20 - main - [ERROR] - main.py:209 - Los siguientes archivos no fueron encontrados:
+2025-12-24 19:37:20 - main - [ERROR] - main.py:211 -   [X] c:\Users\Asus\Desktop\BetterWase\BetterClean\data\raw\amthem_2025-11-15_okm.csv
+2025-12-24 19:40:34 - main - [INFO] - main.py:252 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_194034.csv
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:40:34 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.11 segundos
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 19:40:34 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 19:40:34 - main - [INFO] - main.py:267 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 19:42:36 - main - [INFO] - main.py:265 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_194236.csv
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:42:36 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.06 segundos
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 19:42:36 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 19:42:36 - main - [INFO] - main.py:280 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 19:44:03 - main - [INFO] - main.py:269 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 3
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - base.py:162 - Iniciando limpieza: AnthemCleaner
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:44:03 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 19:44:03 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-24 19:44:03 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:81 - Metadata detectada en primera fila: List of clients as of  11/13/2025 02:45 PM EST
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:110 - [OK] Archivo cargado: anthem _2025-11-15_okm.csv (2 filas, 27 columnas)
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:151 - Iniciando limpieza de archivo Anthem...
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:196 - Normalizando nombres de columnas...
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:219 - Limpiando columnas de fecha...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_194403.csv
+2025-12-24 19:44:03 - AnthemCleaner - [WARNING] - anthem.py:243 -   - Bill Due Date: 1 fechas invalidas convertidas a None
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:253 - Limpiando columnas numericas...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:44:03 - AnthemCleaner - [WARNING] - anthem.py:273 -   - Group Size: 2 valores invalidos convertidos a None
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:283 - Limpiando columnas de texto...
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:44:03 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:44:03 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/3] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:351 - Limpiando columnas TIN...
+2025-12-24 19:44:03 - AnthemCleaner - [INFO] - anthem.py:375 - Validando integridad de datos...
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - anthem.py:401 - Reordenando columnas...
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - anthem.py:413 -   - Columnas ordenadas: 27 estandar
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - anthem.py:188 - Limpieza de Anthem completada. Filas finales: 2
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\anthem _2025-11-15_okm_cleaned_20251224_194403.csv
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:142 -   - Filas originales: 2
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:143 -   - Filas finales: 2
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:44:04 - AnthemCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/3] Completado: anthem _2025-11-15_okm.csv
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251224_194403.csv
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 19:44:04 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:143 - [3/3] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 3
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 3
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.53 segundos
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ anthem _2025-11-15_okm.csv
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 2/2 filas (0.0% removido)
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-24 19:44:04 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 19:44:04 - main - [INFO] - main.py:284 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-24 23:58:21 - main - [INFO] - main.py:270 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 3
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 23:58:21 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-24 23:58:21 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2025-12-24 23:58:21 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251224_235821.csv
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 23:58:21 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/3] Completado: molina_2025-11-15_dgm.csv
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251224_235821.csv
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 23:58:21 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 23:58:21 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/3] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: united_2025-11-15_mpt.xlsx (964 filas, 68 columnas)
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:114 - Iniciando limpieza de archivo United...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:174 - Normalizando nombres de columnas...
+2025-12-24 23:58:22 - UnitedCleaner - [WARNING] - united.py:182 - Columnas faltantes en el archivo: {'memberAddress1', 'solicitorName10', 'secondaryAddressMemberZip', 'memberCity', 'dateOfBirth', 'agentName', 'gaName30', 'Agent_of_Record', 'secondaryAddressMemberCity', 'householdID', 'nmaWidStatus60', 'secondaryAddressLine1', 'gaNpn30', 'IFP___Renewal', 'nmaNpn60', 'mgaNpn40', 'agentWidStatus20', 'secondaryAddressMemberCounty', 'agentNpn20', 'solicitorWid10', 'segmentId', 'memberNumber_29', 'IFP___GRGRID', 'nmaNpn70', 'agentEmail', 'nmaName80', 'nmaName70', 'nmaNpn80', 'nmaWidStatus80', 'nmaWidStatus70', 'secondaryAddressMemberState', 'memberLastName', 'agentName20', 'applicationNumber', 'memberNumber', 'fmoName50', 'mbiNumber', 'IFP___FFM_APP_ID', 'memberStatus', 'individualID', 'memberState', 'fmoNpn50', 'agentWid20', 'solicitorNpn10', 'secondaryPhoneNum', 'solicitorWidStatus10', 'planStatus', 'gaWidStatus30', 'IFP___Plan_Type', 'policyTermDate', 'contract', 'pbp', 'mgaName40', 'memberEmail', 'agentNpn', 'memberPhone', 'policyEffectiveDate', 'mgaWidStatus40', 'memberZip', 'planName', 'termReasonCode', 'agentId', 'memberAddress2', 'agentIdStatus', 'memberFirstName', 'secondaryAddressLine2', 'fmoWidStatus50', 'nmaName60', 'product', 'memberCounty'}
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:187 - Columnas adicionales encontradas (seran eliminadas): {'Unnamed: 28', 'Unnamed: 47', 'Unnamed: 44', 'Unnamed: 59', 'Unnamed: 51', 'Unnamed: 21', 'Unnamed: 9', 'Unnamed: 52', 'Unnamed: 1', 'Unnamed: 10', 'Unnamed: 27', 'Unnamed: 25', 'Unnamed: 40', 'Unnamed: 45', 'Unnamed: 56', 'Unnamed: 43', 'Unnamed: 31', 'Unnamed: 48', 'Unnamed: 7', 'Unnamed: 39', 'Unnamed: 12', 'Unnamed: 0', 'Unnamed: 32', 'Unnamed: 17', 'Unnamed: 33', 'Unnamed: 36', 'Unnamed: 2', 'Unnamed: 22', 'Unnamed: 37', 'Unnamed: 41', 'Unnamed: 49', 'Unnamed: 54', 'Unnamed: 57', 'Unnamed: 61', 'Unnamed: 8', 'Unnamed: 67', 'Unnamed: 63', 'Unnamed: 18', 'Unnamed: 42', 'Unnamed: 13', 'Unnamed: 38', 'Unnamed: 53', 'Unnamed: 11', 'Unnamed: 15', 'Unnamed: 46', 'Unnamed: 66', 'Unnamed: 5', 'Unnamed: 34', 'Unnamed: 58', 'Unnamed: 14', 'Unnamed: 65', 'Unnamed: 16', 'Unnamed: 24', 'Unnamed: 3', 'Unnamed: 35', 'Unnamed: 64', 'Unnamed: 62', 'Unnamed: 20', 'Unnamed: 55', 'Unnamed: 29', 'Unnamed: 23', 'Unnamed: 60', 'Unnamed: 4', 'Unnamed: 30', 'Unnamed: 26', 'Unnamed: 50', 'Unnamed: 6', 'Unnamed: 19'}
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:189 -   - 68 columnas eliminadas
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:197 - Limpiando columnas de fecha...
+2025-12-24 23:58:22 - UnitedCleaner - [WARNING] - united.py:201 - Columna de fecha 'dateOfBirth' no encontrada
+2025-12-24 23:58:22 - UnitedCleaner - [WARNING] - united.py:201 - Columna de fecha 'policyEffectiveDate' no encontrada
+2025-12-24 23:58:22 - UnitedCleaner - [WARNING] - united.py:201 - Columna de fecha 'policyTermDate' no encontrada
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:230 - Limpiando informacion del miembro...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:262 - Limpiando informacion de contacto...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:286 - Limpiando direcciones...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:315 - Limpiando codigos postales...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:344 - Limpiando informacion de agentes...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:400 - Limpiando campos de negocio...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:421 - Validando integridad de datos...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:430 -   - Filas completamente vacias eliminadas: 964
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:446 - Reordenando columnas...
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:458 -   - Columnas ordenadas: 0 estandar
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - united.py:166 - Limpieza de United completada. Filas finales: 0
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2025-11-15_mpt_cleaned_20251224_235821.csv
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 964
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 0
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 964 (100.0%)
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-24 23:58:22 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:143 - [3/3] Completado: united_2025-11-15_mpt.xlsx
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 3
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 3
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.51 segundos
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2025-11-15_mpt.xlsx
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 0/964 filas (100.0% removido)
+2025-12-24 23:58:22 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-24 23:58:22 - main - [INFO] - main.py:285 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-25 00:05:08 - main - [INFO] - main.py:270 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 3
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:08 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:08 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-25 00:05:08 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:08 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:08 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2025-12-25 00:05:08 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:08 - UnitedCleaner - [INFO] - united.py:126 - United: Saltando 2 filas de metadata, leyendo headers desde fila 3
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251225_000508.csv
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:08 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:08 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/3] Completado: molina_2025-11-15_dgm.csv
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251225_000508.csv
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:09 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:09 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/3] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:134 - [OK] Archivo cargado: united_2025-11-15_mpt.xlsx (962 filas, 68 columnas)
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:150 - Iniciando limpieza de archivo United...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:210 - Normalizando nombres de columnas...
+2025-12-25 00:05:10 - UnitedCleaner - [WARNING] - united.py:218 - Columnas faltantes en el archivo: {'nmaNpn60', 'secondaryAddressMemberCounty', 'memberStatus', 'IFP___GRGRID', 'Agent_of_Record', 'IFP___FFM_APP_ID', 'IFP___Renewal', 'IFP___Plan_Type', 'memberNumber_29'}
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:223 - Columnas adicionales encontradas (seran eliminadas): {'secondaryAddressMemberCountry', 'IFP - GRGRID', 'IFP - Renewal', 'IFP - Plan Type', 'IFP - FFM APP ID', 'Plan Status(MS)', 'Agent of Record'}
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:225 -   - 7 columnas eliminadas
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:233 - Limpiando columnas de fecha...
+2025-12-25 00:05:10 - UnitedCleaner - [WARNING] - united.py:256 -   - policyTermDate: 785 fechas invalidas convertidas a None
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:266 - Limpiando informacion del miembro...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:298 - Limpiando informacion de contacto...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:322 - Limpiando direcciones...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:351 - Limpiando codigos postales...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:380 - Limpiando informacion de agentes...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:436 - Limpiando campos de negocio...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:457 - Validando integridad de datos...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:474 -   - Duplicados completos eliminados: 1
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:482 - Reordenando columnas...
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:494 -   - Columnas ordenadas: 61 estandar
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - united.py:202 - Limpieza de United completada. Filas finales: 961
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2025-11-15_mpt_cleaned_20251225_000508.csv
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 962
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 961
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 1 (0.1%)
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:10 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:143 - [3/3] Completado: united_2025-11-15_mpt.xlsx
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 3
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 3
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.78 segundos
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2025-11-15_mpt.xlsx
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 961/962 filas (0.1% removido)
+2025-12-25 00:05:10 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-25 00:05:10 - main - [INFO] - main.py:285 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-25 00:05:26 - main - [INFO] - main.py:270 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 3
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:26 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:26 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:05:26 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-25 00:05:26 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2025-12-25 00:05:26 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:26 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:05:26 - UnitedCleaner - [INFO] - united.py:126 - United: Saltando 2 filas de metadata, leyendo headers desde fila 3
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251225_000526.csv
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:26 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:26 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/3] Completado: molina_2025-11-15_dgm.csv
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251225_000526.csv
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:27 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:27 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/3] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:134 - [OK] Archivo cargado: united_2025-11-15_mpt.xlsx (962 filas, 68 columnas)
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:150 - Iniciando limpieza de archivo United...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:210 - Normalizando nombres de columnas...
+2025-12-25 00:05:28 - UnitedCleaner - [WARNING] - united.py:218 - Columnas faltantes en el archivo: {'secondaryAddressMemberCounty', 'nmaNpn60', 'memberStatus', 'memberNumber_29', 'IFP___Renewal', 'IFP___Plan_Type', 'Agent_of_Record', 'IFP___GRGRID', 'IFP___FFM_APP_ID'}
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:223 - Columnas adicionales encontradas (seran eliminadas): {'Plan Status(MS)', 'IFP - GRGRID', 'IFP - FFM APP ID', 'Agent of Record', 'IFP - Plan Type', 'secondaryAddressMemberCountry', 'IFP - Renewal'}
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:225 -   - 7 columnas eliminadas
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:233 - Limpiando columnas de fecha...
+2025-12-25 00:05:28 - UnitedCleaner - [WARNING] - united.py:256 -   - policyTermDate: 785 fechas invalidas convertidas a None
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:266 - Limpiando informacion del miembro...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:298 - Limpiando informacion de contacto...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:322 - Limpiando direcciones...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:351 - Limpiando codigos postales...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:380 - Limpiando informacion de agentes...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:436 - Limpiando campos de negocio...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:457 - Validando integridad de datos...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:474 -   - Duplicados completos eliminados: 1
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:482 - Reordenando columnas...
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:494 -   - Columnas ordenadas: 61 estandar
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - united.py:202 - Limpieza de United completada. Filas finales: 961
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2025-11-15_mpt_cleaned_20251225_000526.csv
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 962
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 961
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 1 (0.1%)
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:05:28 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:143 - [3/3] Completado: united_2025-11-15_mpt.xlsx
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 3
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 3
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.46 segundos
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2025-11-15_mpt.xlsx
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 961/962 filas (0.1% removido)
+2025-12-25 00:05:28 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-25 00:05:28 - main - [INFO] - main.py:285 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2025-12-25 00:09:26 - main - [INFO] - main.py:270 - Modo de ejecucion: PARALELO (4 workers)
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 3
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:162 - Iniciando limpieza: MolinaCleaner
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:09:26 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:162 - Iniciando limpieza: CignaCleaner
+2025-12-25 00:09:26 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:09:26 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2025-12-25 00:09:26 - UnitedCleaner - [INFO] - united.py:126 - United: Saltando 2 filas de metadata, leyendo headers desde fila 3
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: molina_2025-11-15_dgm.csv (85 filas, 31 columnas)
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:83 - Iniciando limpieza de archivo Molina...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:128 - Normalizando nombres de columnas...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:141 - Columnas adicionales encontradas (seran eliminadas): {'Relationship'}
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:143 -   - 1 columnas eliminadas
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:151 - Limpiando columnas de fecha...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:185 - Limpiando columnas numéricas...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:215 - Limpiando columnas de texto...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:269 - Limpiando códigos postales...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:291 - Validando integridad de datos...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:322 - Reordenando columnas...
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:334 -   - Columnas ordenadas: 30 estándar
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - molina.py:120 - Limpieza de Molina completada. Filas finales: 85
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\molina_2025-11-15_dgm_cleaned_20251225_000926.csv
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:142 -   - Filas originales: 85
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:143 -   - Filas finales: 85
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:09:26 - MolinaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/3] Completado: molina_2025-11-15_dgm.csv
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:103 - ✓ Archivo cargado: cigna_2025-11-15_dgm.xlsx (10 filas, 26 columnas)
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:76 - Iniciando limpieza de archivo Cigna...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:121 - Normalizando nombres de columnas...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:144 - Limpiando columnas de fecha...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:178 - Limpiando columnas numéricas...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:208 - Limpiando columnas de texto...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:271 - Limpiando información de contacto...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:293 - Validando integridad de datos...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:319 - Reordenando columnas...
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:331 -   - Columnas ordenadas: 26 estándar
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - cigna.py:113 - Limpieza de Cigna completada. Filas finales: 10
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\cigna_2025-11-15_dgm_cleaned_20251225_000926.csv
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:142 -   - Filas originales: 10
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:143 -   - Filas finales: 10
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:09:26 - CignaCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:09:26 - CleaningPipeline - [INFO] - pipeline.py:143 - [2/3] Completado: cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:134 - [OK] Archivo cargado: united_2025-11-15_mpt.xlsx (962 filas, 68 columnas)
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:150 - Iniciando limpieza de archivo United...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:210 - Normalizando nombres de columnas...
+2025-12-25 00:09:27 - UnitedCleaner - [WARNING] - united.py:218 - Columnas faltantes (se agregaran con valores None): {'IFP___GRGRID', 'Agent_of_Record', 'memberStatus', 'IFP___FFM_APP_ID', 'IFP___Renewal', 'memberNumber_29', 'nmaNpn60', 'secondaryAddressMemberCounty', 'IFP___Plan_Type'}
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:222 -   - 9 columnas agregadas
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:227 - Columnas adicionales encontradas (seran eliminadas): {'IFP - GRGRID', 'Plan Status(MS)', 'IFP - FFM APP ID', 'Agent of Record', 'IFP - Renewal', 'secondaryAddressMemberCountry', 'IFP - Plan Type'}
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:229 -   - 7 columnas eliminadas
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:237 - Limpiando columnas de fecha...
+2025-12-25 00:09:27 - UnitedCleaner - [WARNING] - united.py:260 -   - policyTermDate: 785 fechas invalidas convertidas a None
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:270 - Limpiando informacion del miembro...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:302 - Limpiando informacion de contacto...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:326 - Limpiando direcciones...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:355 - Limpiando codigos postales...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:384 - Limpiando informacion de agentes...
+2025-12-25 00:09:27 - UnitedCleaner - [INFO] - united.py:440 - Limpiando campos de negocio...
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - united.py:461 - Validando integridad de datos...
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - united.py:478 -   - Duplicados completos eliminados: 1
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - united.py:487 - Reordenando columnas segun especificacion...
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - united.py:492 -   - 70 columnas ordenadas correctamente
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - united.py:202 - Limpieza de United completada. Filas finales: 961
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2025-11-15_mpt_cleaned_20251225_000926.csv
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 962
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 961
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 1 (0.1%)
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2025-12-25 00:09:28 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:143 - [3/3] Completado: united_2025-11-15_mpt.xlsx
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 3
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 3
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.65 segundos
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ molina_2025-11-15_dgm.csv
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 85/85 filas (0.0% removido)
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ cigna_2025-11-15_dgm.xlsx
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 10/10 filas (0.0% removido)
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2025-11-15_mpt.xlsx
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 961/962 filas (0.1% removido)
+2025-12-25 00:09:28 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2025-12-25 00:09:28 - main - [INFO] - main.py:285 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2026-01-06 14:11:38 - main - [INFO] - main.py:312 - Modo de ejecucion: PARALELO (4 workers)
+2026-01-06 14:11:38 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2026-01-06 14:11:38 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2026-01-06 14:11:38 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2026-01-06 14:11:38 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2026-01-06 14:11:38 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2026-01-06 14:11:38 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2026-01-06 14:11:38 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2026-01-06 14:11:38 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2026-01-06 14:11:38 - UnitedCleaner - [INFO] - united.py:126 - United: Saltando 2 filas de metadata, leyendo headers desde fila 3
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:134 - [OK] Archivo cargado: united_2026-01-05_mpt.xlsx (745 filas, 72 columnas)
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:150 - Iniciando limpieza de archivo United...
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:210 - Normalizando nombres de columnas...
+2026-01-06 14:11:39 - UnitedCleaner - [WARNING] - united.py:218 - Columnas faltantes (se agregaran con valores None): {'memberStatus', 'IFP___FFM_APP_ID', 'memberNumber_29', 'nmaNpn60', 'IFP___Plan_Type', 'IFP___GRGRID', 'Agent_of_Record', 'secondaryAddressMemberCounty', 'IFP___Renewal'}
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:222 -   - 9 columnas agregadas
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:227 - Columnas adicionales encontradas (seran eliminadas): {'IFP - Plan Type', 'secondaryAddressMemberCountry', 'IFP - FFM APP ID', 'policyId', 'IFP - GRGRID', 'IFP Written Language Preference', 'IFP - Renewal', 'Plan Status(MS)', 'IFP Subscriber ICHRA/QSEHRA Status', 'Agent of Record', 'IFP Spoken Language Preference'}
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:229 -   - 11 columnas eliminadas
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:237 - Limpiando columnas de fecha...
+2026-01-06 14:11:39 - UnitedCleaner - [WARNING] - united.py:260 -   - policyTermDate: 595 fechas invalidas convertidas a None
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:270 - Limpiando informacion del miembro...
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:302 - Limpiando informacion de contacto...
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:326 - Limpiando direcciones...
+2026-01-06 14:11:39 - UnitedCleaner - [INFO] - united.py:355 - Limpiando codigos postales...
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:384 - Limpiando informacion de agentes...
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:440 - Limpiando campos de negocio...
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:461 - Validando integridad de datos...
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:487 - Reordenando columnas segun especificacion...
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:492 -   - 70 columnas ordenadas correctamente
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - united.py:202 - Limpieza de United completada. Filas finales: 745
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2026-01-05_mpt_cleaned_20260106_141138.csv
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 745
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 745
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2026-01-06 14:11:40 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: united_2026-01-05_mpt.xlsx
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.41 segundos
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2026-01-05_mpt.xlsx
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 745/745 filas (0.0% removido)
+2026-01-06 14:11:40 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2026-01-06 14:11:40 - main - [INFO] - main.py:327 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2026-01-06 14:20:53 - main - [INFO] - main.py:312 - Modo de ejecucion: PARALELO (4 workers)
+2026-01-06 14:20:53 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2026-01-06 14:20:53 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2026-01-06 14:20:53 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2026-01-06 14:20:53 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2026-01-06 14:20:53 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2026-01-06 14:20:53 - UnitedCleaner - [INFO] - base.py:161 - ============================================================
+2026-01-06 14:20:53 - UnitedCleaner - [INFO] - base.py:162 - Iniciando limpieza: UnitedCleaner
+2026-01-06 14:20:53 - UnitedCleaner - [INFO] - base.py:163 - ============================================================
+2026-01-06 14:20:53 - UnitedCleaner - [INFO] - united.py:116 - Cargando Excel: Saltando 2 filas de metadata
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:123 - Archivo cargado: united_2026-01-05_mpt.xlsx (745 filas, 72 columnas)
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:169 - Ejecutando limpieza...
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:136 - ============================================================
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:137 - INICIANDO LIMPIEZA DE ARCHIVO UNITED
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:138 - ============================================================
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:152 - Columnas FALTANTES (se agregarán con valores None): 9
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - Agent_of_Record
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___FFM_APP_ID
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___GRGRID
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Plan_Type
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Renewal
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - memberNumber_29
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - memberStatus
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - nmaNpn60
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:154 -   - secondaryAddressMemberCounty
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:156 - ✓ 9 columnas agregadas
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:165 - Columnas EXTRAS (se eliminarán): 11
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - Agent of Record
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - FFM APP ID
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - GRGRID
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Plan Type
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Renewal
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Spoken Language Preference
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Subscriber ICHRA/QSEHRA Status
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Written Language Preference
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - Plan Status(MS)
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - policyId
+2026-01-06 14:20:54 - UnitedCleaner - [WARNING] - united.py:167 -   - secondaryAddressMemberCountry
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:169 - ✓ 11 columnas eliminadas
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:176 - Reordenando columnas según especificación...
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:178 - ✓ 70 columnas ordenadas correctamente
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:183 - ============================================================
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:184 - LIMPIEZA COMPLETADA
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:185 - Filas totales: 745
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:186 - Columnas totales: 70
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - united.py:187 - ============================================================
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:141 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2026-01-05_mpt_cleaned_20260106_142053.csv
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:142 -   - Filas originales: 745
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:143 -   - Filas finales: 745
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:144 -   - Filas eliminadas: 0 (0.0%)
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:180 - ✓ Limpieza completada exitosamente
+2026-01-06 14:20:54 - UnitedCleaner - [INFO] - base.py:181 - ============================================================
+
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: united_2026-01-05_mpt.xlsx
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.91 segundos
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2026-01-05_mpt.xlsx
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 745/745 filas (0.0% removido)
+2026-01-06 14:20:54 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2026-01-06 14:20:54 - main - [INFO] - main.py:327 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2026-01-06 14:27:00 - main - [INFO] - main.py:312 - Modo de ejecucion: PARALELO (4 workers)
+2026-01-06 14:27:00 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2026-01-06 14:27:00 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2026-01-06 14:27:00 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2026-01-06 14:27:00 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2026-01-06 14:27:00 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2026-01-06 14:27:00 - UnitedCleaner - [INFO] - base.py:177 - ============================================================
+2026-01-06 14:27:00 - UnitedCleaner - [INFO] - base.py:178 - Iniciando limpieza: UnitedCleaner
+2026-01-06 14:27:00 - UnitedCleaner - [INFO] - base.py:179 - ============================================================
+2026-01-06 14:27:00 - UnitedCleaner - [INFO] - united.py:116 - Cargando Excel: Saltando 2 filas de metadata
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:123 - Archivo cargado: united_2026-01-05_mpt.xlsx (745 filas, 72 columnas)
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:185 - Ejecutando limpieza...
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:136 - ============================================================
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:137 - INICIANDO LIMPIEZA DE ARCHIVO UNITED
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:138 - ============================================================
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:152 - Columnas FALTANTES (se agregarán con valores None): 9
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - Agent_of_Record
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___FFM_APP_ID
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___GRGRID
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Plan_Type
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Renewal
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - memberNumber_29
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - memberStatus
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - nmaNpn60
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:154 -   - secondaryAddressMemberCounty
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:156 - ✓ 9 columnas agregadas
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:165 - Columnas EXTRAS (se eliminarán): 11
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - Agent of Record
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - FFM APP ID
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - GRGRID
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Plan Type
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Renewal
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Spoken Language Preference
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Subscriber ICHRA/QSEHRA Status
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Written Language Preference
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - Plan Status(MS)
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - policyId
+2026-01-06 14:27:01 - UnitedCleaner - [WARNING] - united.py:167 -   - secondaryAddressMemberCountry
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:169 - ✓ 11 columnas eliminadas
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:176 - Reordenando columnas según especificación...
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:178 - ✓ 70 columnas ordenadas correctamente
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:183 - ============================================================
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:184 - LIMPIEZA COMPLETADA
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:185 - Filas totales: 745
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:186 - Columnas totales: 70
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - united.py:187 - ============================================================
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:157 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2026-01-05_mpt_cleaned_20260106_142700.csv
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:158 -   - Filas originales: 745
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:159 -   - Filas finales: 745
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:160 -   - Filas eliminadas: 0 (0.0%)
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:195 - ============================================================
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:196 - ✓ Limpieza completada exitosamente
+2026-01-06 14:27:01 - UnitedCleaner - [INFO] - base.py:197 - ============================================================
+
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: united_2026-01-05_mpt.xlsx
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.79 segundos
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2026-01-05_mpt.xlsx
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 745/745 filas (0.0% removido)
+2026-01-06 14:27:01 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2026-01-06 14:27:01 - main - [INFO] - main.py:327 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2026-01-06 14:31:52 - main - [INFO] - main.py:312 - Modo de ejecucion: PARALELO (4 workers)
+2026-01-06 14:31:52 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2026-01-06 14:31:52 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2026-01-06 14:31:52 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2026-01-06 14:31:52 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2026-01-06 14:31:52 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2026-01-06 14:31:52 - UnitedCleaner - [INFO] - base.py:185 - ============================================================
+2026-01-06 14:31:52 - UnitedCleaner - [INFO] - base.py:186 - Iniciando limpieza: UnitedCleaner
+2026-01-06 14:31:52 - UnitedCleaner - [INFO] - base.py:187 - ============================================================
+2026-01-06 14:31:52 - UnitedCleaner - [INFO] - united.py:116 - Cargando Excel: Saltando 2 filas de metadata
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:123 - Archivo cargado: united_2026-01-05_mpt.xlsx (745 filas, 72 columnas)
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:193 - Ejecutando limpieza...
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:136 - ============================================================
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:137 - INICIANDO LIMPIEZA DE ARCHIVO UNITED
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:138 - ============================================================
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:152 - Columnas FALTANTES (se agregarán con valores None): 9
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - Agent_of_Record
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___FFM_APP_ID
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___GRGRID
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Plan_Type
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Renewal
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - memberNumber_29
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - memberStatus
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - nmaNpn60
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:154 -   - secondaryAddressMemberCounty
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:156 - ✓ 9 columnas agregadas
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:165 - Columnas EXTRAS (se eliminarán): 11
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - Agent of Record
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - FFM APP ID
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - GRGRID
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Plan Type
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Renewal
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Spoken Language Preference
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Subscriber ICHRA/QSEHRA Status
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Written Language Preference
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - Plan Status(MS)
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - policyId
+2026-01-06 14:31:53 - UnitedCleaner - [WARNING] - united.py:167 -   - secondaryAddressMemberCountry
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:169 - ✓ 11 columnas eliminadas
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:176 - Reordenando columnas según especificación...
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:178 - ✓ 70 columnas ordenadas correctamente
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:183 - ============================================================
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:184 - LIMPIEZA COMPLETADA
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:185 - Filas totales: 745
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:186 - Columnas totales: 70
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - united.py:187 - ============================================================
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:165 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2026-01-05_mpt_cleaned_20260106_143152.csv
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:166 -   - Filas originales: 745
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:167 -   - Filas finales: 745
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:168 -   - Filas eliminadas: 0 (0.0%)
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:203 - ============================================================
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:204 - ✓ Limpieza completada exitosamente
+2026-01-06 14:31:53 - UnitedCleaner - [INFO] - base.py:205 - ============================================================
+
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: united_2026-01-05_mpt.xlsx
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 0.85 segundos
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2026-01-05_mpt.xlsx
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 745/745 filas (0.0% removido)
+2026-01-06 14:31:53 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2026-01-06 14:31:53 - main - [INFO] - main.py:327 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
+2026-01-06 14:48:32 - main - [INFO] - main.py:312 - Modo de ejecucion: PARALELO (4 workers)
+2026-01-06 14:48:32 - CleaningPipeline - [INFO] - pipeline.py:124 - 
+================================================================================
+2026-01-06 14:48:32 - CleaningPipeline - [INFO] - pipeline.py:125 - INICIANDO PIPELINE DE LIMPIEZA (MODO PARALELO)
+2026-01-06 14:48:32 - CleaningPipeline - [INFO] - pipeline.py:126 - Total de archivos a procesar: 1
+2026-01-06 14:48:32 - CleaningPipeline - [INFO] - pipeline.py:127 - Workers paralelos: 4
+2026-01-06 14:48:32 - CleaningPipeline - [INFO] - pipeline.py:128 - ================================================================================
+
+2026-01-06 14:48:32 - UnitedCleaner - [INFO] - base.py:185 - ============================================================
+2026-01-06 14:48:32 - UnitedCleaner - [INFO] - base.py:186 - Iniciando limpieza: UnitedCleaner
+2026-01-06 14:48:32 - UnitedCleaner - [INFO] - base.py:187 - ============================================================
+2026-01-06 14:48:32 - UnitedCleaner - [INFO] - united.py:116 - Cargando Excel: Saltando 2 filas de metadata
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:123 - Archivo cargado: united_2026-01-05_mpt.xlsx (745 filas, 72 columnas)
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:193 - Ejecutando limpieza...
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:136 - ============================================================
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:137 - INICIANDO LIMPIEZA DE ARCHIVO UNITED
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:138 - ============================================================
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:152 - Columnas FALTANTES (se agregarán con valores None): 9
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - Agent_of_Record
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___FFM_APP_ID
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___GRGRID
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Plan_Type
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - IFP___Renewal
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - memberNumber_29
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - memberStatus
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - nmaNpn60
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:154 -   - secondaryAddressMemberCounty
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:156 - ✓ 9 columnas agregadas
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:165 - Columnas EXTRAS (se eliminarán): 11
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - Agent of Record
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - FFM APP ID
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - GRGRID
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Plan Type
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP - Renewal
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Spoken Language Preference
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Subscriber ICHRA/QSEHRA Status
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - IFP Written Language Preference
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - Plan Status(MS)
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - policyId
+2026-01-06 14:48:33 - UnitedCleaner - [WARNING] - united.py:167 -   - secondaryAddressMemberCountry
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:169 - ✓ 11 columnas eliminadas
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:176 - Reordenando columnas según especificación...
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:178 - ✓ 70 columnas ordenadas correctamente
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:183 - ============================================================
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:184 - LIMPIEZA COMPLETADA
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:185 - Filas totales: 745
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:186 - Columnas totales: 70
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - united.py:187 - ============================================================
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:165 - ✓ Archivo guardado: c:\Users\Asus\Desktop\BetterWase\BetterClean\data\cleaned\united_2026-01-05_mpt_cleaned_20260106_144832.csv
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:166 -   - Filas originales: 745
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:167 -   - Filas finales: 745
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:168 -   - Filas eliminadas: 0 (0.0%)
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:203 - ============================================================
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:204 - ✓ Limpieza completada exitosamente
+2026-01-06 14:48:33 - UnitedCleaner - [INFO] - base.py:205 - ============================================================
+
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:143 - [1/1] Completado: united_2026-01-05_mpt.xlsx
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:172 - 
+================================================================================
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:173 - RESUMEN DE LIMPIEZA
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:174 - ================================================================================
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:175 - Total de archivos: 1
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:176 - ✓ Exitosos: 1
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:177 - ✗ Con errores: 0
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:178 - Tiempo total: 1.23 segundos
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:179 - ================================================================================
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:183 - 
+Archivos procesados exitosamente:
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:187 -   ✓ united_2026-01-05_mpt.xlsx
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:188 -     → 745/745 filas (0.0% removido)
+2026-01-06 14:48:33 - CleaningPipeline - [INFO] - pipeline.py:198 - ================================================================================
+
+2026-01-06 14:48:33 - main - [INFO] - main.py:327 - 
+[SUCCESS] Todos los archivos fueron procesados exitosamente
