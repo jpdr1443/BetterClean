@@ -1,11 +1,5 @@
 """
 Script principal para ejecutar el pipeline de limpieza de archivos.
-
-Uso:
-    python main.py                    # Ejecución paralela por defecto
-    python main.py --sequential       # Ejecución secuencial
-    python main.py --workers 8        # Especificar número de workers
-    python main.py --auto-detect      # Detectar archivos automáticamente
 """
 
 import argparse
@@ -87,12 +81,26 @@ except ImportError as e:
     print(f"[ERROR] Error importando AmeriHealthCleaner: {e}")
     sys.exit(1)
 
+try:
+    from cleaners.bluecross import BlueCrossCleaner
+    print("[OK] BlueCrossCleaner importado correctamente")
+except ImportError as e:
+    print(f"[ERROR] Error importando BlueCrossCleaner: {e}")
+    sys.exit(1)
+
+try:
+    from cleaners.oscar import OscarCleaner
+    print("[OK] Oscar importado correctamente")
+except ImportError as e:
+    print(f"[ERROR] Error importando Oscar: {e}")
+    sys.exit(1)    
+
+
 def setup_logging():
     """Configura el sistema de logging."""
     try:
         logging.config.dictConfig(LOGGING_CONFIG)
     except Exception as e:
-        # Si falla la configuración compleja, usar configuración básica
         logging.basicConfig(
             level=logging.INFO,
             format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -166,13 +174,45 @@ def detect_cleaner_by_filename(filename: str):
         return AmbetterCleaner
     elif 'floridablue' in filename_lower:
         return FloridaBlueCleaner
-    # Agregar más carriers aquí a medida que se creen:
-    # elif 'carrier_b' in filename_lower:
-    #     return CarrierBCleaner
-    # elif 'carrier_c' in filename_lower:
-    #     return CarrierCCleaner
-    
+    elif 'amerihealth' in filename_lower:
+        return AmeriHealthCleaner
+    elif 'bluecross' in filename_lower:
+        return BlueCrossCleaner
+    elif 'oscar' in filename_lower:
+        return OscarCleaner    
     return None
+
+
+def group_bluecross_files(files):
+    """
+    Agrupa archivos BlueCross por fecha para procesarlos juntos.
+    
+    Args:
+        files: Lista de archivos Path
+        
+    Returns:
+        Diccionario con grupos: {fecha: [archivo1, archivo2, archivo3]}
+    """
+    import re
+    
+    bluecross_groups = {}
+    
+    for file in files:
+        if 'bluecross' in file.name.lower():
+            # Extraer fecha del nombre (buscar patrón YYYY-MM-DD o similar)
+            match = re.search(r'(\d{4}-\d{2}-\d{2})', file.name)
+            if match:
+                date_key = match.group(1)
+            else:
+                # Si no hay fecha, usar "default" como clave
+                date_key = "default"
+            
+            if date_key not in bluecross_groups:
+                bluecross_groups[date_key] = []
+            
+            bluecross_groups[date_key].append(file)
+    
+    return bluecross_groups
 
 
 def build_config_manual():
@@ -185,10 +225,6 @@ def build_config_manual():
     config = {
         # Configuración manual de archivos
         str(RAW_DATA_DIR / 'molina_2025-11-15_dgm.csv'): MolinaCleaner,
-        
-        # A medida que crees más limpiadores, agrégalos aquí:
-        # str(RAW_DATA_DIR / 'carrier_b.csv'): CarrierBCleaner,
-        # str(RAW_DATA_DIR / 'carrier_c.xlsx'): CarrierCCleaner,
     }
     
     return config
@@ -197,6 +233,7 @@ def build_config_manual():
 def build_config_auto():
     """
     Construye la configuración automáticamente detectando archivos en data/raw/.
+    AGRUPA archivos BlueCross para procesarlos juntos.
     
     Returns:
         Diccionario con la configuración {ruta_archivo: ClaseLimpiadora}
@@ -214,7 +251,39 @@ def build_config_auto():
     
     print(f"\nArchivos encontrados en {RAW_DATA_DIR}: {len(raw_files)}")
     
+    # ========================================================================
+    # PASO 1: Agrupar archivos BlueCross
+    # ========================================================================
+    bluecross_groups = group_bluecross_files(raw_files)
+    bluecross_files_processed = set()
+    
+    if bluecross_groups:
+        print(f"\n[INFO] Detectados {len(bluecross_groups)} grupo(s) de BlueCross")
+        
+        for date_key, group_files in bluecross_groups.items():
+            print(f"\n  [GROUP] BlueCross - Fecha: {date_key}")
+            print(f"          Archivos en grupo: {len(group_files)}")
+            for f in group_files:
+                print(f"            - {f.name}")
+                bluecross_files_processed.add(f)
+            
+            # Usar el PRIMER archivo del grupo (puede ser cualquiera)
+            representative_file = sorted(group_files)[0]
+            config[str(representative_file)] = BlueCrossCleaner
+            print(f"          [OK] Usando: {representative_file.name}")
+            print(f"               Limpiador: BlueCrossCleaner")
+            print(f"               (Unificará todos los archivos del grupo)")
+    
+    # ========================================================================
+    # PASO 2: Procesar archivos normales (NO BlueCross)
+    # ========================================================================
+    print(f"\n[INFO] Procesando archivos individuales...")
+    
     for file_path in raw_files:
+        # Saltar archivos BlueCross (ya fueron agrupados)
+        if file_path in bluecross_files_processed:
+            continue
+        
         print(f"\n  [FILE] {file_path.name}")
         cleaner_class = detect_cleaner_by_filename(file_path.name)
         
@@ -222,7 +291,7 @@ def build_config_auto():
             config[str(file_path)] = cleaner_class
             print(f"     [OK] Limpiador asignado: {cleaner_class.__name__}")
         else:
-            print(f"     [SKIP] No se encontro limpiador para este archivo")
+            print(f"     [SKIP] No se encontró limpiador para este archivo")
     
     print("\n" + "="*60 + "\n")
     
@@ -288,7 +357,7 @@ def main():
         print("   python main.py --manual")
         return 1
     
-    print(f"\n[INFO] Total de archivos a procesar: {len(config)}")
+    print(f"\n[INFO] Total de tareas a procesar: {len(config)}")
     for path, cleaner in config.items():
         print(f"   - {Path(path).name} -> {cleaner.__name__}")
     

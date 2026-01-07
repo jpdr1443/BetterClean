@@ -3,22 +3,62 @@ Limpiador específico para archivos del carrier Community.
 """
 
 import pandas as pd
+import io
 from cleaners.base import BaseFileCleaner
 from typing import List
+
+# Import opcional de msoffcrypto
+try:
+    import msoffcrypto
+    HAS_MSOFFCRYPTO = True
+except ImportError:
+    HAS_MSOFFCRYPTO = False
+    print("⚠️  msoffcrypto-tool no está instalado. No se podrán abrir archivos protegidos.")
+    print("   Instalar con: pip install msoffcrypto-tool --break-system-packages")
 
 
 class CommunityCleaner(BaseFileCleaner):
     """
     Limpiador para archivos del carrier Community.
     
-    Características:
-    - Maneja fechas en formato ISO 8601 (con timestamp y zona horaria)
-    - Convierte todas las fechas al formato MM/DD/YYYY
-    - Ordena columnas según especificación
-    - Elimina columnas extra y agrega columnas faltantes
+    Funcionalidad:
+    - Desbloquea archivos Excel protegidos con contraseña
+    - Mapea nombres de columnas del formato original al formato requerido
+    - Separa "Member Name" en firstName y lastName
+    - Convierte columnas numéricas a string y elimina decimales
+    - Verifica que todas las columnas requeridas estén presentes
+    - Agrega columnas faltantes con valores None
+    - Elimina columnas extras no especificadas
+    - Ordena columnas según el orden requerido
     """
     
-    # Orden exacto de columnas según especificación
+    # Contraseña del archivo (configurable)
+    FILE_PASSWORD = "BetterW2025$"
+    
+    # Mapeo de nombres de columnas: original → requerido
+    COLUMN_MAPPING = {
+        'DOB': 'memberDOB',
+        'Exchange Assigned ID': 'exchangeMemberID',
+        'Issuer Assigned ID': 'issuerMemberID',
+        'Member Plan ID': 'memberPlanID',
+        'Relationship': 'memberRelationship',
+        'Plan Effective Date': 'memberPlanEffectiveDate',
+        'Monthly Premium': 'memberPlanMonthlyPremium',
+        'AutoPay Status': 'autoPay',
+        'Payment Status': 'subscriberFinanceStatus',
+        'Account Status': 'subscriberSubscriberStatus',
+        'Paid Through Date': 'paidThroughDate',
+        'Member Plan Name': 'planName',
+        'Household Size': 'householdSize',
+        'County': 'subscriberCounty',
+        'State': 'subscriberState',
+        'Zip': 'subscriberZip',
+        'Primary Contact': 'primaryContact',
+        'Mailing Address': 'mailingAddress',
+        'Metal Tier': 'marketplace',
+    }
+    
+    # Orden exacto de columnas requeridas (30 columnas)
     COLUMN_ORDER = [
         'memberFirstName',
         'memberLastName',
@@ -52,350 +92,258 @@ class CommunityCleaner(BaseFileCleaner):
         'memberPlanEndDate'
     ]
     
-    # Columnas con formato fecha
-    # Incluye fechas con diferentes formatos ISO 8601
-    DATE_COLUMNS = [
-        'memberDOB',                    # DateTime
-        'memberPlanEffectiveDate',      # Fecha estándar
-        'effectiveDate',                # Fecha estándar
-        'memberFolderCreationDate',     # ISO: 2015-04-06T23:52:07.013-04:00
-        'memberCreationDate',           # ISO: 2015-04-06T23:52:07.013-04:00
-        'paidThroughDate',              # ISO: 2025-11-30T00:00:00
-        'memberPlanEndDate'             # ISO: 2025-12-31T00:00:00
-    ]
-    
-    # Columnas numéricas
-    NUMERIC_COLUMNS = [
-        'memberPlanMonthlyPremium',
-        'householdSize'
-    ]
+    def load_data(self) -> pd.DataFrame:
+        """
+        Sobrescribe el método load_data para manejar archivos protegidos con contraseña.
+        """
+        try:
+            extension = self.input_path.suffix.lower()
+            
+            if extension == '.csv':
+                # CSV no tiene contraseña, usar método estándar
+                for encoding in ['utf-8', 'latin-1', 'iso-8859-1', 'cp1252']:
+                    try:
+                        self.df = pd.read_csv(self.input_path, encoding=encoding)
+                        break
+                    except UnicodeDecodeError:
+                        continue
+                else:
+                    raise ValueError("No se pudo decodificar el archivo CSV")
+                    
+            elif extension in ['.xlsx', '.xls']:
+                # Intentar con contraseña solo si msoffcrypto está disponible
+                if HAS_MSOFFCRYPTO:
+                    self.logger.info("Intentando desbloquear archivo Excel protegido...")
+                    
+                    try:
+                        decrypted_workbook = io.BytesIO()
+                        
+                        with open(self.input_path, 'rb') as file:
+                            office_file = msoffcrypto.OfficeFile(file)
+                            office_file.load_key(password=self.FILE_PASSWORD)
+                            office_file.decrypt(decrypted_workbook)
+                        
+                        decrypted_workbook.seek(0)
+                        self.df = pd.read_excel(decrypted_workbook)
+                        self.logger.info("✓ Archivo desencriptado exitosamente")
+                        
+                    except Exception as e:
+                        self.logger.warning(f"No se pudo desencriptar con contraseña, intentando sin contraseña: {e}")
+                        self.df = pd.read_excel(self.input_path)
+                else:
+                    # Si no hay msoffcrypto, intentar leer directamente
+                    self.logger.warning("msoffcrypto no disponible, intentando leer sin contraseña...")
+                    self.df = pd.read_excel(self.input_path)
+                
+            else:
+                raise ValueError(f"Formato no soportado: {extension}")
+            
+            self._original_rows = len(self.df)
+            self.logger.info(f"✓ Archivo cargado: {self.input_path.name} ({self._original_rows} filas, {len(self.df.columns)} columnas)")
+            return self.df
+            
+        except Exception as e:
+            self.logger.error(f"✗ Error cargando archivo {self.input_path.name}: {e}")
+            raise
     
     def clean(self) -> pd.DataFrame:
         """
-        Ejecuta el proceso de limpieza específico para Community.
-        
-        Returns:
-            DataFrame limpio y estandarizado
+        Ejecuta el proceso de limpieza: mapea, separa nombres, convierte tipos y ordena columnas.
         """
         df = self.df.copy()
         
-        self.logger.info("Iniciando limpieza de archivo Community...")
+        self.logger.info("=" * 60)
+        self.logger.info("INICIANDO LIMPIEZA DE ARCHIVO COMMUNITY")
+        self.logger.info("=" * 60)
         
-        # ====================================================================
-        # 1. VERIFICAR, NORMALIZAR, ELIMINAR EXTRA Y AGREGAR FALTANTES
-        # ====================================================================
-        df = self._normalize_column_names(df)
-        
-        # ====================================================================
-        # 2. LIMPIEZA DE COLUMNAS DE FECHA (ISO 8601 → MM/DD/YYYY)
-        # ====================================================================
-        df = self._clean_date_columns(df)
-        
-        # ====================================================================
-        # 3. LIMPIEZA DE COLUMNAS NUMÉRICAS
-        # ====================================================================
-        df = self._clean_numeric_columns(df)
-        
-        # ====================================================================
-        # 4. LIMPIEZA DE INFORMACIÓN DEL MIEMBRO
-        # ====================================================================
-        df = self._clean_member_info(df)
-        
-        # ====================================================================
-        # 5. LIMPIEZA DE IDs
-        # ====================================================================
-        df = self._clean_ids(df)
-        
-        # ====================================================================
-        # 6. LIMPIEZA DE DIRECCIÓN
-        # ====================================================================
-        df = self._clean_address_info(df)
-        
-        # ====================================================================
-        # 7. LIMPIEZA DE CÓDIGO POSTAL
-        # ====================================================================
-        df = self._clean_zip_code(df)
-        
-        # ====================================================================
-        # 8. LIMPIEZA DE CAMPOS DE NEGOCIO
-        # ====================================================================
-        df = self._clean_business_fields(df)
-        
-        # ====================================================================
-        # 9. VALIDACIONES DE INTEGRIDAD
-        # ====================================================================
-        df = self._validate_data_integrity(df)
-        
-        # ====================================================================
-        # 10. ORDENAR COLUMNAS EXACTAMENTE SEGÚN ESPECIFICACIÓN
-        # ====================================================================
-        df = self._reorder_columns(df)
-        
-        self.logger.info(f"Limpieza de Community completada. Filas finales: {len(df)}")
-        
-        return df
-    
-    def _normalize_column_names(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Normaliza columnas: elimina espacios, elimina extra, agrega faltantes.
-        """
-        self.logger.info("Normalizando nombres de columnas...")
-        
-        # Eliminar espacios al inicio y final
+        # Limpiar nombres de columnas (eliminar espacios al inicio/final)
         df.columns = df.columns.str.strip()
         
-        # Identificar columnas faltantes y agregarlas
-        missing_columns = set(self.COLUMN_ORDER) - set(df.columns)
-        if missing_columns:
-            self.logger.warning(f"Columnas faltantes (se agregaran con valores None): {missing_columns}")
-            for col in missing_columns:
-                df[col] = None
-            self.logger.info(f"  - {len(missing_columns)} columnas agregadas")
+        self.logger.info(f"\nColumnas originales: {list(df.columns)}")
         
-        # Identificar y eliminar columnas extra
-        extra_columns = set(df.columns) - set(self.COLUMN_ORDER)
-        if extra_columns:
-            self.logger.info(f"Columnas adicionales encontradas (seran eliminadas): {extra_columns}")
-            df = df.drop(columns=list(extra_columns))
-            self.logger.info(f"  - {len(extra_columns)} columnas eliminadas")
-        
-        return df
-    
-    def _clean_date_columns(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia y estandariza todas las columnas de fecha.
-        Maneja formato ISO 8601 con timestamp y zona horaria.
-        Convierte todo a formato MM/DD/YYYY.
-        """
-        self.logger.info("Limpiando columnas de fecha (ISO 8601 -> MM/DD/YYYY)...")
-        
-        for col in self.DATE_COLUMNS:
-            if col not in df.columns:
-                self.logger.warning(f"Columna de fecha '{col}' no encontrada")
-                continue
+        # ====================================================================
+        # 1. SEPARAR "Member Name" EN firstName Y lastName
+        # ====================================================================
+        if 'Member Name' in df.columns:
+            self.logger.info("\n1. Separando 'Member Name' en firstName y lastName...")
             
-            # Contar valores antes de la limpieza
-            initial_valid = df[col].notna().sum()
+            # Separar por el primer espacio
+            split_names = df['Member Name'].str.split(' ', n=1, expand=True)
+            df['memberFirstName'] = split_names[0] if 0 in split_names.columns else None
+            df['memberLastName'] = split_names[1] if 1 in split_names.columns else None
             
-            # Convertir a datetime - pandas maneja automáticamente ISO 8601
-            # Ejemplos que maneja:
-            # - 2015-04-06T23:52:07.013-04:00
-            # - 2025-11-30T00:00:00
-            # - Fechas estándar
-            df[col] = pd.to_datetime(df[col], errors='coerce', utc=True)
+            self.logger.info(f"✓ 'Member Name' separado en memberFirstName y memberLastName")
             
-            # Convertir al formato MM/DD/YYYY (solo fecha, sin hora)
-            df[col] = df[col].apply(
-                lambda x: x.strftime('%m/%d/%Y') if pd.notna(x) else None
-            )
-            
-            # Contar valores después de la limpieza
-            final_valid = df[col].notna().sum()
-            invalid_dates = initial_valid - final_valid
-            
-            if invalid_dates > 0:
-                self.logger.warning(
-                    f"  - {col}: {invalid_dates} fechas invalidas convertidas a None"
-                )
+            # Eliminar la columna original
+            df = df.drop(columns=['Member Name'])
         
-        return df
-    
-    def _clean_numeric_columns(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia y convierte columnas numéricas.
-        """
-        self.logger.info("Limpiando columnas numericas...")
+        # ====================================================================
+        # 2. MAPEAR NOMBRES DE COLUMNAS
+        # ====================================================================
+        self.logger.info("\n2. Mapeando nombres de columnas...")
         
-        for col in self.NUMERIC_COLUMNS:
-            if col not in df.columns:
-                self.logger.warning(f"Columna numerica '{col}' no encontrada")
-                continue
-            
-            # Eliminar símbolos de moneda y comas si existen
-            if df[col].dtype == 'object':
-                df[col] = df[col].astype(str).str.replace('$', '', regex=False)
-                df[col] = df[col].str.replace(',', '', regex=False)
-                df[col] = df[col].str.strip()
-            
-            # Convertir a numérico
-            initial_valid = df[col].notna().sum()
-            df[col] = pd.to_numeric(df[col], errors='coerce')
-            final_valid = df[col].notna().sum()
-            
-            invalid_numbers = initial_valid - final_valid
-            if invalid_numbers > 0:
-                self.logger.warning(
-                    f"  - {col}: {invalid_numbers} valores invalidos convertidos a None"
-                )
+        columns_renamed = 0
+        for old_name, new_name in self.COLUMN_MAPPING.items():
+            if old_name in df.columns:
+                df = df.rename(columns={old_name: new_name})
+                self.logger.info(f"  '{old_name}' → '{new_name}'")
+                columns_renamed += 1
         
-        return df
-    
-    def _clean_member_info(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia información del miembro (nombres, relación, etc.).
-        """
-        self.logger.info("Limpiando informacion del miembro...")
+        if columns_renamed > 0:
+            self.logger.info(f"✓ {columns_renamed} columnas renombradas")
+        else:
+            self.logger.info("✓ No se requirieron renombramientos")
         
-        # Nombres - Title Case
-        name_columns = ['memberFirstName', 'memberLastName', 'brokerName']
-        for col in name_columns:
-            if col in df.columns:
-                df[col] = df[col].astype(str).str.strip()
-                df[col] = df[col].apply(
-                    lambda x: x.title() if pd.notna(x) and x not in ['', 'nan', 'None'] else None
-                )
+        # ====================================================================
+        # 3. CREAR exchangeSubscriberID = exchangeMemberID
+        # ====================================================================
+        if 'exchangeMemberID' in df.columns and 'exchangeSubscriberID' not in df.columns:
+            self.logger.info("\n3. Creando exchangeSubscriberID a partir de exchangeMemberID...")
+            df['exchangeSubscriberID'] = df['exchangeMemberID']
+            self.logger.info("✓ exchangeSubscriberID creado")
         
-        # Relación - Title Case
-        if 'memberRelationship' in df.columns:
-            df['memberRelationship'] = df['memberRelationship'].astype(str).str.strip()
-            df['memberRelationship'] = df['memberRelationship'].apply(
-                lambda x: x.title() if pd.notna(x) and x not in ['', 'nan', 'None'] else None
-            )
+        # ====================================================================
+        # 4. CREAR issuerSubscriberID A PARTIR DE issuerMemberID
+        # ====================================================================
+        if 'issuerMemberID' in df.columns and 'issuerSubscriberID' not in df.columns:
+            self.logger.info("\n4. Creando issuerSubscriberID...")
+            # Tomar los primeros 10 dígitos de issuerMemberID
+            df['issuerSubscriberID'] = df['issuerMemberID'].astype(str).str[:10]
+            self.logger.info("✓ issuerSubscriberID creado (primeros 10 dígitos de issuerMemberID)")
         
-        return df
-    
-    def _clean_ids(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia columnas de IDs.
-        """
-        self.logger.info("Limpiando IDs...")
-        
-        id_columns = [
-            'exchangeMemberID',
-            'exchangeSubscriberID',
-            'issuerSubscriberID',
-            'issuerMemberID',
-            'memberPlanID'
-        ]
-        
-        for col in id_columns:
-            if col in df.columns:
-                df[col] = df[col].astype(str).str.strip()
-                df[col] = df[col].replace(['', 'nan', 'None', 'NaN'], None)
-        
-        return df
-    
-    def _clean_address_info(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia información de dirección.
-        """
-        self.logger.info("Limpiando informacion de direccion...")
-        
-        # Direcciones y ciudad - Title Case
-        address_columns = ['mailingAddress', 'city', 'subscriberCounty']
-        for col in address_columns:
-            if col in df.columns:
-                df[col] = df[col].astype(str).str.strip()
-                df[col] = df[col].apply(
-                    lambda x: x.title() if pd.notna(x) and x not in ['', 'nan', 'None'] else None
-                )
-        
-        # Estado - MAYÚSCULAS
-        if 'subscriberState' in df.columns:
-            df['subscriberState'] = df['subscriberState'].astype(str).str.strip().str.upper()
-            df['subscriberState'] = df['subscriberState'].replace(['', 'NAN', 'NONE'], None)
-        
-        return df
-    
-    def _clean_zip_code(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia código postal.
-        """
-        if 'subscriberZip' not in df.columns:
-            return df
-        
-        self.logger.info("Limpiando codigo postal...")
-        
-        # Convertir a string y eliminar espacios
-        df['subscriberZip'] = df['subscriberZip'].astype(str).str.strip()
-        
-        # Eliminar decimales si existen
-        df['subscriberZip'] = df['subscriberZip'].str.replace('.0', '', regex=False)
-        
-        # Padding con ceros (formato 5 dígitos)
-        df['subscriberZip'] = df['subscriberZip'].apply(
-            lambda x: x.zfill(5) if x.isdigit() and len(x) <= 5 else x
-        )
-        
-        # Reemplazar valores inválidos
-        df['subscriberZip'] = df['subscriberZip'].replace(['nan', 'None', 'NaN', ''], None)
-        
-        return df
-    
-    def _clean_business_fields(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia campos de negocio (status, marketplace, plan, etc.).
-        """
-        self.logger.info("Limpiando campos de negocio...")
-        
-        # Status - MAYÚSCULAS
-        status_columns = [
-            'subscriberFinanceStatus',
-            'subscriberSubscriberStatus',
-            'brokerPolicyStatus'
-        ]
-        
-        for col in status_columns:
-            if col in df.columns:
-                df[col] = df[col].astype(str).str.strip().str.upper()
-                df[col] = df[col].replace(['', 'NAN', 'NONE'], None)
-        
-        # Marketplace - MAYÚSCULAS
-        if 'marketplace' in df.columns:
-            df['marketplace'] = df['marketplace'].astype(str).str.strip().str.upper()
-            df['marketplace'] = df['marketplace'].replace(['', 'NAN', 'NONE'], None)
-        
-        # Plan Name - mantener como está (puede tener formato específico)
-        if 'planName' in df.columns:
-            df['planName'] = df['planName'].astype(str).str.strip()
-            df['planName'] = df['planName'].replace(['', 'nan', 'None', 'NaN'], None)
-        
-        # AutoPay - limpiar
+        # ====================================================================
+        # 5. CONVERTIR autoPay: "Not Enrolled" → 0, "Enrolled" → 1
+        # ====================================================================
         if 'autoPay' in df.columns:
-            df['autoPay'] = df['autoPay'].astype(str).str.strip()
-            df['autoPay'] = df['autoPay'].replace(['', 'nan', 'None', 'NaN'], None)
+            self.logger.info("\n5. Convirtiendo autoPay a formato numérico...")
+            df['autoPay'] = df['autoPay'].map({
+                'Not Enrolled': 0,
+                'Enrolled': 1,
+                'No': 0,
+                'Yes': 1
+            })
+            df['autoPay'] = df['autoPay'].where(df['autoPay'].notna(), 0).astype(int)
+            self.logger.info("✓ autoPay convertido (0=Not Enrolled, 1=Enrolled)")
         
-        # Primary Contact - limpiar
+        # ====================================================================
+        # 6. CONVERTIR COLUMNAS NUMÉRICAS A STRING Y LIMPIAR DECIMALES
+        # ====================================================================
+        self.logger.info("\n6. Limpiando columnas numéricas con decimales...")
+        
+        numeric_to_string_cols = [
+            'memberPlanID',
+            'householdSize',
+            'subscriberZip',
+        ]
+        
+        cleaned_count = 0
+        for col in numeric_to_string_cols:
+            if col in df.columns:
+                df[col] = df[col].astype(str)
+                df[col] = df[col].str.replace(r'\.0$', '', regex=True)
+                df[col] = df[col].replace(['nan', 'None', ''], None)
+                cleaned_count += 1
+        
+        self.logger.info(f"✓ {cleaned_count} columnas numéricas limpiadas")
+        
+        # ====================================================================
+        # 6.1. LIMPIAR Y AGREGAR PADDING A exchangeMemberID Y exchangeSubscriberID
+        # ====================================================================
+        self.logger.info("\n6.1. Formateando IDs de Exchange con padding...")
+        
+        for col in ['exchangeMemberID', 'exchangeSubscriberID']:
+            if col in df.columns:
+                # Convertir a string, eliminar decimales
+                df[col] = df[col].astype(str).str.replace(r'\.0$', '', regex=True)
+                # Agregar padding de ceros a la izquierda (10 dígitos)
+                df[col] = df[col].str.zfill(10)
+                # Reemplazar valores inválidos con None
+                df[col] = df[col].replace(['nan', 'None', '0000000000'], None)
+        
+        self.logger.info("✓ exchangeMemberID y exchangeSubscriberID formateados con padding")
+        
+        # ====================================================================
+        # 6.2. FORMATEAR issuerSubscriberID E issuerMemberID CON PADDING
+        # ====================================================================
+        self.logger.info("\n6.2. Formateando IDs de Issuer con padding...")
+        
+        if 'issuerSubscriberID' in df.columns:
+            df['issuerSubscriberID'] = df['issuerSubscriberID'].astype(str).str.replace(r'\.0$', '', regex=True)
+            df['issuerSubscriberID'] = df['issuerSubscriberID'].str.zfill(10)
+            df['issuerSubscriberID'] = df['issuerSubscriberID'].replace(['nan', 'None', '0000000000'], None)
+        
+        if 'issuerMemberID' in df.columns:
+            df['issuerMemberID'] = df['issuerMemberID'].astype(str).str.replace(r'\.0$', '', regex=True)
+            df['issuerMemberID'] = df['issuerMemberID'].str.zfill(12)
+            df['issuerMemberID'] = df['issuerMemberID'].replace(['nan', 'None', '000000000000'], None)
+        
+        self.logger.info("✓ issuerSubscriberID e issuerMemberID formateados con padding")
+        
+        # ====================================================================
+        # 6.5. MANTENER primaryContact COMO FLOAT64
+        # ====================================================================
         if 'primaryContact' in df.columns:
-            df['primaryContact'] = df['primaryContact'].astype(str).str.strip()
-            df['primaryContact'] = df['primaryContact'].replace(['', 'nan', 'None', 'NaN'], None)
+            self.logger.info("\n6.5. Ajustando primaryContact a float64...")
+            df['primaryContact'] = pd.to_numeric(df['primaryContact'], errors='coerce').astype('float64')
+            self.logger.info("✓ primaryContact convertido a float64")
         
-        return df
-    
-    def _validate_data_integrity(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Realiza validaciones de integridad de datos.
-        """
-        self.logger.info("Validando integridad de datos...")
+        # ====================================================================
+        # 6.6. CONVERTIR memberDOB AL FORMATO ISO (YYYY-MM-DDTHH:MM:SS)
+        # ====================================================================
+        if 'memberDOB' in df.columns:
+            self.logger.info("\n6.6. Convirtiendo memberDOB a formato ISO...")
+            df['memberDOB'] = pd.to_datetime(df['memberDOB'], errors='coerce')
+            # Convertir a string en formato ISO
+            df['memberDOB'] = df['memberDOB'].apply(lambda x: x.strftime('%Y-%m-%dT%H:%M:%S') if pd.notna(x) else None)
+            self.logger.info("✓ memberDOB convertido a formato ISO")
         
-        initial_rows = len(df)
+        # ====================================================================
+        # 7. IDENTIFICAR COLUMNAS FALTANTES Y AGREGARLAS
+        # ====================================================================
+        current_columns = set(df.columns)
+        required_columns = set(self.COLUMN_ORDER)
         
-        # Eliminar filas completamente vacías
-        df = df.dropna(how='all')
-        empty_rows_removed = initial_rows - len(df)
+        self.logger.info(f"\n7. Verificando columnas...")
+        self.logger.info(f"Columnas actuales: {len(current_columns)}")
+        self.logger.info(f"Columnas requeridas: {len(required_columns)}")
         
-        if empty_rows_removed > 0:
-            self.logger.info(f"  - Filas completamente vacias eliminadas: {empty_rows_removed}")
+        missing_columns = required_columns - current_columns
+        if missing_columns:
+            self.logger.warning(f"\nColumnas FALTANTES (se agregarán con valores None): {len(missing_columns)}")
+            for col in sorted(missing_columns):
+                self.logger.warning(f"  - {col}")
+                df[col] = None
+            self.logger.info(f"✓ {len(missing_columns)} columnas agregadas")
+        else:
+            self.logger.info("✓ Todas las columnas requeridas están presentes")
         
-        # Eliminar duplicados completos
-        initial_rows = len(df)
-        df = df.drop_duplicates()
-        duplicates_removed = initial_rows - len(df)
+        # ====================================================================
+        # 8. IDENTIFICAR Y ELIMINAR COLUMNAS EXTRAS
+        # ====================================================================
+        extra_columns = current_columns - required_columns
+        if extra_columns:
+            self.logger.warning(f"\nColumnas EXTRAS (se eliminarán): {len(extra_columns)}")
+            for col in sorted(extra_columns):
+                self.logger.warning(f"  - {col}")
+            df = df.drop(columns=list(extra_columns))
+            self.logger.info(f"✓ {len(extra_columns)} columnas eliminadas")
+        else:
+            self.logger.info("✓ No hay columnas extras")
         
-        if duplicates_removed > 0:
-            self.logger.info(f"  - Duplicados completos eliminados: {duplicates_removed}")
-        
-        return df
-    
-    def _reorder_columns(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Reordena las columnas EXACTAMENTE según el orden especificado.
-        """
-        self.logger.info("Reordenando columnas segun especificacion...")
-        
-        # Ordenar según COLUMN_ORDER (todas deben existir ya)
+        # ====================================================================
+        # 9. ORDENAR COLUMNAS SEGÚN ESPECIFICACIÓN
+        # ====================================================================
+        self.logger.info("\n9. Reordenando columnas según especificación...")
         df = df[self.COLUMN_ORDER]
+        self.logger.info(f"✓ {len(self.COLUMN_ORDER)} columnas ordenadas correctamente")
         
-        self.logger.info(f"  - {len(self.COLUMN_ORDER)} columnas ordenadas correctamente")
+        # ====================================================================
+        # RESUMEN FINAL
+        # ====================================================================
+        self.logger.info("\n" + "=" * 60)
+        self.logger.info("LIMPIEZA COMPLETADA")
+        self.logger.info(f"Filas totales: {len(df)}")
+        self.logger.info(f"Columnas totales: {len(df.columns)}")
+        self.logger.info("=" * 60)
         
         return df

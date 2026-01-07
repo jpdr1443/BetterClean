@@ -3,6 +3,8 @@ Limpiador específico para archivos del carrier AmeriHealth.
 """
 
 import pandas as pd
+import msoffcrypto
+import io
 from cleaners.base import BaseFileCleaner
 from typing import List
 
@@ -12,11 +14,15 @@ class AmeriHealthCleaner(BaseFileCleaner):
     Limpiador para archivos del carrier AmeriHealth.
     
     Características:
+    - Desbloquea archivos Excel protegidos con contraseña
     - Maneja fechas en formato ISO 8601 (con timestamp)
     - Convierte todas las fechas al formato MM/DD/YYYY
     - Exactamente 20 columnas en orden específico
     - Elimina columnas extra y agrega columnas faltantes
     """
+    
+    # Contraseña del archivo (configurable)
+    FILE_PASSWORD = "BetterW2025$"  # CAMBIAR ESTO
     
     # Orden exacto de columnas según especificación (20 columnas)
     COLUMN_ORDER = [
@@ -44,9 +50,9 @@ class AmeriHealthCleaner(BaseFileCleaner):
     
     # Columnas con formato fecha
     DATE_COLUMNS = [
-        'DOB',                      # Fecha de nacimiento
-        'Plan Effective Date',      # Fecha efectiva del plan
-        'Paid Through Date'         # ISO 8601: 2026-12-31T00:00:00
+        'DOB',
+        'Plan Effective Date',
+        'Paid Through Date'
     ]
     
     # Columnas numéricas
@@ -54,6 +60,64 @@ class AmeriHealthCleaner(BaseFileCleaner):
         'Household Size',
         'Monthly Premium'
     ]
+    
+    def load_data(self) -> pd.DataFrame:
+        """
+        Sobrescribe el método load_data para manejar archivos protegidos con contraseña.
+        """
+        try:
+            extension = self.input_path.suffix.lower()
+            
+            if extension == '.csv':
+                # CSV no tiene contraseña, usar método estándar
+                for encoding in ['utf-8', 'latin-1', 'iso-8859-1', 'cp1252']:
+                    try:
+                        self.df = pd.read_csv(self.input_path, encoding=encoding)
+                        break
+                    except UnicodeDecodeError:
+                        continue
+                else:
+                    raise ValueError("No se pudo decodificar el archivo CSV")
+                    
+            elif extension in ['.xlsx', '.xls']:
+                self.logger.info("Intentando desbloquear archivo Excel protegido...")
+                
+                # Abrir archivo protegido
+                decrypted_workbook = io.BytesIO()
+                
+                with open(self.input_path, 'rb') as file:
+                    office_file = msoffcrypto.OfficeFile(file)
+                    
+                    # Intentar desbloquear con contraseña
+                    try:
+                        office_file.load_key(password=self.FILE_PASSWORD)
+                    except Exception as e:
+                        self.logger.error(f"Contraseña incorrecta o archivo no protegido: {e}")
+                        # Si falla, intentar leer sin contraseña
+                        self.logger.info("Intentando leer sin contraseña...")
+                        self.df = pd.read_excel(self.input_path)
+                        self._original_rows = len(self.df)
+                        self.logger.info(f"✓ Archivo cargado sin contraseña: {self.input_path.name}")
+                        return self.df
+                    
+                    # Desencriptar
+                    office_file.decrypt(decrypted_workbook)
+                
+                # Leer el archivo desencriptado
+                decrypted_workbook.seek(0)
+                self.df = pd.read_excel(decrypted_workbook)
+                self.logger.info("✓ Archivo desencriptado exitosamente")
+                
+            else:
+                raise ValueError(f"Formato no soportado: {extension}")
+            
+            self._original_rows = len(self.df)
+            self.logger.info(f"✓ Archivo cargado: {self.input_path.name} ({self._original_rows} filas, {len(self.df.columns)} columnas)")
+            return self.df
+            
+        except Exception as e:
+            self.logger.error(f"✗ Error cargando archivo {self.input_path.name}: {e}")
+            raise
     
     def clean(self) -> pd.DataFrame:
         """
@@ -164,26 +228,17 @@ class AmeriHealthCleaner(BaseFileCleaner):
                 self.logger.warning(f"Columna de fecha '{col}' no encontrada")
                 continue
             
-            # Contar valores antes de la limpieza
             initial_valid = df[col].notna().sum()
-            
-            # Convertir a datetime - pandas maneja automáticamente ISO 8601
-            # Ejemplos: 2026-12-31T00:00:00, fechas estándar
             df[col] = pd.to_datetime(df[col], errors='coerce', utc=True)
-            
-            # Convertir al formato MM/DD/YYYY (solo fecha, sin hora)
             df[col] = df[col].apply(
                 lambda x: x.strftime('%m/%d/%Y') if pd.notna(x) else None
             )
             
-            # Contar valores después de la limpieza
             final_valid = df[col].notna().sum()
             invalid_dates = initial_valid - final_valid
             
             if invalid_dates > 0:
-                self.logger.warning(
-                    f"  - {col}: {invalid_dates} fechas invalidas convertidas a None"
-                )
+                self.logger.warning(f"  - {col}: {invalid_dates} fechas invalidas convertidas a None")
         
         return df
     
@@ -195,42 +250,33 @@ class AmeriHealthCleaner(BaseFileCleaner):
         
         for col in self.NUMERIC_COLUMNS:
             if col not in df.columns:
-                self.logger.warning(f"Columna numerica '{col}' no encontrada")
                 continue
             
-            # Eliminar símbolos de moneda y comas si existen
             if df[col].dtype == 'object':
                 df[col] = df[col].astype(str).str.replace('$', '', regex=False)
                 df[col] = df[col].str.replace(',', '', regex=False)
                 df[col] = df[col].str.strip()
             
-            # Convertir a numérico
             initial_valid = df[col].notna().sum()
             df[col] = pd.to_numeric(df[col], errors='coerce')
             final_valid = df[col].notna().sum()
             
             invalid_numbers = initial_valid - final_valid
             if invalid_numbers > 0:
-                self.logger.warning(
-                    f"  - {col}: {invalid_numbers} valores invalidos convertidos a None"
-                )
+                self.logger.warning(f"  - {col}: {invalid_numbers} valores invalidos convertidos a None")
         
         return df
     
     def _clean_member_info(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia información del miembro (nombre, relación).
-        """
+        """Limpia información del miembro."""
         self.logger.info("Limpiando informacion del miembro...")
         
-        # Member Name - Title Case
         if 'Member Name' in df.columns:
             df['Member Name'] = df['Member Name'].astype(str).str.strip()
             df['Member Name'] = df['Member Name'].apply(
                 lambda x: x.title() if pd.notna(x) and x not in ['', 'nan', 'None'] else None
             )
         
-        # Relationship - Title Case
         if 'Relationship' in df.columns:
             df['Relationship'] = df['Relationship'].astype(str).str.strip()
             df['Relationship'] = df['Relationship'].apply(
@@ -240,16 +286,10 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _clean_ids(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia columnas de IDs.
-        """
+        """Limpia columnas de IDs."""
         self.logger.info("Limpiando IDs...")
         
-        id_columns = [
-            'Exchange Assigned ID',
-            'Issuer Assigned ID',
-            'Member Plan ID'
-        ]
+        id_columns = ['Exchange Assigned ID', 'Issuer Assigned ID', 'Member Plan ID']
         
         for col in id_columns:
             if col in df.columns:
@@ -259,17 +299,13 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _clean_plan_info(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia información del plan.
-        """
+        """Limpia información del plan."""
         self.logger.info("Limpiando informacion del plan...")
         
-        # Metal Tier - MAYÚSCULAS (Bronze, Silver, Gold, Platinum)
         if 'Metal Tier' in df.columns:
             df['Metal Tier'] = df['Metal Tier'].astype(str).str.strip().str.upper()
             df['Metal Tier'] = df['Metal Tier'].replace(['', 'NAN', 'NONE'], None)
         
-        # Member Plan Name - mantener formato original
         if 'Member Plan Name' in df.columns:
             df['Member Plan Name'] = df['Member Plan Name'].astype(str).str.strip()
             df['Member Plan Name'] = df['Member Plan Name'].replace(['', 'nan', 'None', 'NaN'], None)
@@ -277,17 +313,10 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _clean_status_fields(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia campos de status.
-        """
+        """Limpia campos de status."""
         self.logger.info("Limpiando campos de status...")
         
-        # Status - MAYÚSCULAS
-        status_columns = [
-            'AutoPay Status',
-            'Payment Status',
-            'Account Status'
-        ]
+        status_columns = ['AutoPay Status', 'Payment Status', 'Account Status']
         
         for col in status_columns:
             if col in df.columns:
@@ -297,12 +326,9 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _clean_address_info(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia información de dirección.
-        """
+        """Limpia información de dirección."""
         self.logger.info("Limpiando informacion de direccion...")
         
-        # Mailing Address y County - Title Case
         address_columns = ['Mailing Address', 'County']
         for col in address_columns:
             if col in df.columns:
@@ -311,12 +337,10 @@ class AmeriHealthCleaner(BaseFileCleaner):
                     lambda x: x.title() if pd.notna(x) and x not in ['', 'nan', 'None'] else None
                 )
         
-        # State - MAYÚSCULAS
         if 'State' in df.columns:
             df['State'] = df['State'].astype(str).str.strip().str.upper()
             df['State'] = df['State'].replace(['', 'NAN', 'NONE'], None)
         
-        # Primary Contact - limpiar
         if 'Primary Contact' in df.columns:
             df['Primary Contact'] = df['Primary Contact'].astype(str).str.strip()
             df['Primary Contact'] = df['Primary Contact'].replace(['', 'nan', 'None', 'NaN'], None)
@@ -324,64 +348,44 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _clean_zip_code(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Limpia código postal.
-        """
+        """Limpia código postal."""
         if 'Zip' not in df.columns:
             return df
         
         self.logger.info("Limpiando codigo postal...")
         
-        # Convertir a string y eliminar espacios
         df['Zip'] = df['Zip'].astype(str).str.strip()
-        
-        # Eliminar decimales si existen
         df['Zip'] = df['Zip'].str.replace('.0', '', regex=False)
-        
-        # Padding con ceros (formato 5 dígitos)
         df['Zip'] = df['Zip'].apply(
             lambda x: x.zfill(5) if x.isdigit() and len(x) <= 5 else x
         )
-        
-        # Reemplazar valores inválidos
         df['Zip'] = df['Zip'].replace(['nan', 'None', 'NaN', ''], None)
         
         return df
     
     def _validate_data_integrity(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Realiza validaciones de integridad de datos.
-        """
+        """Validaciones de integridad."""
         self.logger.info("Validando integridad de datos...")
         
         initial_rows = len(df)
-        
-        # Eliminar filas completamente vacías
         df = df.dropna(how='all')
         empty_rows_removed = initial_rows - len(df)
         
         if empty_rows_removed > 0:
-            self.logger.info(f"  - Filas completamente vacias eliminadas: {empty_rows_removed}")
+            self.logger.info(f"  - Filas vacias eliminadas: {empty_rows_removed}")
         
-        # Eliminar duplicados completos
         initial_rows = len(df)
         df = df.drop_duplicates()
         duplicates_removed = initial_rows - len(df)
         
         if duplicates_removed > 0:
-            self.logger.info(f"  - Duplicados completos eliminados: {duplicates_removed}")
+            self.logger.info(f"  - Duplicados eliminados: {duplicates_removed}")
         
         return df
     
     def _reorder_columns(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Reordena las columnas EXACTAMENTE según el orden especificado.
-        """
-        self.logger.info("Reordenando columnas segun especificacion...")
-        
-        # Ordenar según COLUMN_ORDER (todas deben existir ya)
+        """Reordena columnas."""
+        self.logger.info("Reordenando columnas...")
         df = df[self.COLUMN_ORDER]
-        
-        self.logger.info(f"  - {len(self.COLUMN_ORDER)} columnas ordenadas correctamente")
-        
+        self.logger.info(f"  - {len(self.COLUMN_ORDER)} columnas ordenadas")
         return df
