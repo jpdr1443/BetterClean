@@ -52,6 +52,7 @@ class MolinaCleaner(BaseFileCleaner):
     ]
     
     # Columnas con formato fecha
+    # CORRECCIÓN: Se agregó 'Scheduled_Term_Date' para evitar errores cuando la columna viene vacía
     DATE_COLUMNS = [
         'dob',
         'Application_Date',
@@ -60,7 +61,8 @@ class MolinaCleaner(BaseFileCleaner):
         'Paid_Through_Date',
         'Original_Effective_Date',
         'Broker_Start_Date',
-        'Broker_End_Date'
+        'Broker_End_Date',
+        'Scheduled_Term_Date'
     ]
     
     # Columnas numéricas
@@ -106,6 +108,11 @@ class MolinaCleaner(BaseFileCleaner):
         # 5. LIMPIEZA DE CÓDIGOS POSTALES
         # ====================================================================
         df = self._clean_zip_codes(df)
+        
+        # ====================================================================
+        # 5.5. LIMPIEZA DE NÚMEROS DE TELÉFONO
+        # ====================================================================
+        df = self._clean_phone_numbers(df)
         
         # ====================================================================
         # 6. VALIDACIONES DE INTEGRIDAD
@@ -219,7 +226,7 @@ class MolinaCleaner(BaseFileCleaner):
             'Member_First_Name', 'Member_Last_Name',
             'Address1', 'Address2', 'City', 'State', 'State.1',
             'Gender', 'Product', 'Status',
-            'HIX_ID', 'Subscriber_ID', 'Member_Bussiness_Phone'
+            'HIX_ID', 'Subscriber_ID'
         ]
         
         for col in text_columns:
@@ -284,6 +291,38 @@ class MolinaCleaner(BaseFileCleaner):
         
         return df
     
+    def _clean_phone_numbers(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Limpia y estandariza números de teléfono.
+        """
+        if 'Member_Bussiness_Phone' not in df.columns:
+            return df
+        
+        self.logger.info("Limpiando números de teléfono...")
+        
+        # Convertir a string
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].astype(str).str.strip()
+        
+        # Eliminar decimales (ej: 4407245537.0 -> 4407245537)
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace('.0', '', regex=False)
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace('.', '', regex=False)
+        
+        # Eliminar guiones, paréntesis y espacios si existen
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace('-', '', regex=False)
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace('(', '', regex=False)
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace(')', '', regex=False)
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].str.replace(' ', '', regex=False)
+        
+        # Mantener solo dígitos
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].apply(
+            lambda x: ''.join(filter(str.isdigit, x)) if pd.notna(x) and x not in ['nan', 'None', ''] else None
+        )
+        
+        # Reemplazar valores inválidos con None
+        df['Member_Bussiness_Phone'] = df['Member_Bussiness_Phone'].replace(['', 'nan', 'None', 'NaN'], None)
+        
+        return df
+    
     def _validate_data_integrity(self, df: pd.DataFrame) -> pd.DataFrame:
         """
         Realiza validaciones de integridad de datos.
@@ -306,11 +345,6 @@ class MolinaCleaner(BaseFileCleaner):
         
         if duplicates_removed > 0:
             self.logger.info(f"  - Duplicados completos eliminados: {duplicates_removed}")
-        
-        # Validaciones opcionales (puedes descomentar si necesitas)
-        # Ejemplo: eliminar registros sin Subscriber_ID
-        # if 'Subscriber_ID' in df.columns:
-        #     df = df[df['Subscriber_ID'].notna()]
         
         return df
     
