@@ -33,6 +33,13 @@ except ImportError as e:
     sys.exit(1)
 
 try:
+    from cleaners.molinaOKMcleaner import MolinaOKMCleaner
+    print("[OK] MolinaOKMCleaner importado correctamente")
+except ImportError as e:
+    print(f"[ERROR] Error importando MolinaOKMCleaner: {e}")
+    sys.exit(1)
+
+try:
     from cleaners.cigna import CignaCleaner
     print("[OK] CignaCleaner importado correctamente")
 except ImportError as e:
@@ -95,6 +102,19 @@ except ImportError as e:
     print(f"[ERROR] Error importando Oscar: {e}")
     sys.exit(1)    
 
+try:
+    from cleaners.shrepa import SherpaCleaner   
+    print("[OK] SherpaCleaner importado correctamente")
+except ImportError as e:
+    print(f"[ERROR] Error importando SherpaCleaner: {e}")
+    sys.exit(1)    
+
+try:
+    from cleaners.anthem import AnthemCleaner   
+    print("[OK] anthem importado correctamente")
+except ImportError as e:
+    print(f"[ERROR] Error importando anthem: {e}")
+    sys.exit(1)    
 
 def setup_logging():
     """Configura el sistema de logging."""
@@ -161,7 +181,11 @@ def detect_cleaner_by_filename(filename: str):
     
     # Mapeo de palabras clave a limpiadores
     if 'molina' in filename_lower:
-        return MolinaCleaner
+        # Diferenciar entre OKM y otros tipos de Molina
+        if '_okm' in filename_lower:
+            return MolinaOKMCleaner  # Usa QUOTE_ALL
+        else:
+            return MolinaCleaner     # Usa QUOTE_MINIMAL (mpt, dgm, etc.)
     elif 'cigna' in filename_lower:
         return CignaCleaner
     elif 'united' in filename_lower:
@@ -180,6 +204,10 @@ def detect_cleaner_by_filename(filename: str):
         return BlueCrossCleaner
     elif 'oscar' in filename_lower:
         return OscarCleaner    
+    elif 'sherpa' in filename_lower:
+        return SherpaCleaner    
+    elif 'anthem' in filename_lower:
+        return AnthemCleaner
     return None
 
 

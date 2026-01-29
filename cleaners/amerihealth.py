@@ -80,33 +80,35 @@ class AmeriHealthCleaner(BaseFileCleaner):
                     raise ValueError("No se pudo decodificar el archivo CSV")
                     
             elif extension in ['.xlsx', '.xls']:
-                self.logger.info("Intentando desbloquear archivo Excel protegido...")
-                
-                # Abrir archivo protegido
-                decrypted_workbook = io.BytesIO()
+                self.logger.info("Verificando si el archivo Excel está protegido...")
                 
                 with open(self.input_path, 'rb') as file:
                     office_file = msoffcrypto.OfficeFile(file)
                     
-                    # Intentar desbloquear con contraseña
-                    try:
-                        office_file.load_key(password=self.FILE_PASSWORD)
-                    except Exception as e:
-                        self.logger.error(f"Contraseña incorrecta o archivo no protegido: {e}")
-                        # Si falla, intentar leer sin contraseña
-                        self.logger.info("Intentando leer sin contraseña...")
+                    # Verificar si el archivo está encriptado
+                    if office_file.is_encrypted():
+                        self.logger.info("Archivo encriptado detectado, intentando desbloquear...")
+                        
+                        # Abrir archivo protegido
+                        decrypted_workbook = io.BytesIO()
+                        
+                        try:
+                            office_file.load_key(password=self.FILE_PASSWORD)
+                            office_file.decrypt(decrypted_workbook)
+                            
+                            # Leer el archivo desencriptado
+                            decrypted_workbook.seek(0)
+                            self.df = pd.read_excel(decrypted_workbook)
+                            self.logger.info("✓ Archivo desencriptado exitosamente")
+                            
+                        except Exception as e:
+                            self.logger.error(f"Error al desencriptar: {e}")
+                            raise
+                    else:
+                        # Archivo NO encriptado - leer normalmente
+                        self.logger.info("Archivo no encriptado, leyendo directamente...")
                         self.df = pd.read_excel(self.input_path)
-                        self._original_rows = len(self.df)
-                        self.logger.info(f"✓ Archivo cargado sin contraseña: {self.input_path.name}")
-                        return self.df
-                    
-                    # Desencriptar
-                    office_file.decrypt(decrypted_workbook)
-                
-                # Leer el archivo desencriptado
-                decrypted_workbook.seek(0)
-                self.df = pd.read_excel(decrypted_workbook)
-                self.logger.info("✓ Archivo desencriptado exitosamente")
+                        self.logger.info("✓ Archivo cargado exitosamente")
                 
             else:
                 raise ValueError(f"Formato no soportado: {extension}")
@@ -364,7 +366,7 @@ class AmeriHealthCleaner(BaseFileCleaner):
         return df
     
     def _validate_data_integrity(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Validaciones de integridad."""
+        """Validaciones de integridad - SOLO elimina filas completamente vacías."""
         self.logger.info("Validando integridad de datos...")
         
         initial_rows = len(df)
@@ -372,14 +374,10 @@ class AmeriHealthCleaner(BaseFileCleaner):
         empty_rows_removed = initial_rows - len(df)
         
         if empty_rows_removed > 0:
-            self.logger.info(f"  - Filas vacias eliminadas: {empty_rows_removed}")
+            self.logger.info(f"  - Filas completamente vacias eliminadas: {empty_rows_removed}")
         
-        initial_rows = len(df)
-        df = df.drop_duplicates()
-        duplicates_removed = initial_rows - len(df)
-        
-        if duplicates_removed > 0:
-            self.logger.info(f"  - Duplicados eliminados: {duplicates_removed}")
+        # ✅ ELIMINADO: Ya no elimina duplicados
+        # Las filas duplicadas ahora se mantienen
         
         return df
     

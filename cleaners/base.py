@@ -136,7 +136,7 @@ class BaseFileCleaner(ABC):
     
     def save_data(self, df: pd.DataFrame) -> None:
         """
-        Guarda el DataFrame limpio como archivo CSV con campos entre comillas dobles.
+        Guarda el DataFrame limpio como archivo CSV compatible con BigQuery.
         
         Args:
             df: DataFrame a guardar
@@ -148,15 +148,20 @@ class BaseFileCleaner(ABC):
             # Crear directorio de salida si no existe
             self.output_path.parent.mkdir(parents=True, exist_ok=True)
             
-            # Guardar CSV con comillas dobles en todos los campos
+            # Reemplazar None/NaN con string vacío para evitar comillas vacías ""
+            # BigQuery interpreta campos vacíos (sin comillas) como NULL
+            df = df.fillna('')
+            
+            # Guardar CSV con comillas mínimas (solo donde sea necesario)
             df.to_csv(
                 self.output_path, 
                 index=False, 
                 encoding='utf-8',
-                quoting=csv.QUOTE_ALL,    # Pone comillas en todos los campos
-                quotechar='"',            # Usa comillas dobles
-                sep=',',                  # Delimitador coma
-                lineterminator='\n'       # Salto de línea estándar
+                quoting=csv.QUOTE_MINIMAL,    # Solo comillas donde sean necesarias
+                quotechar='"',                # Usa comillas dobles
+                sep=',',                      # Delimitador coma
+                lineterminator='\n',          # Salto de línea estándar
+                na_rep=''                     # Representar NA como string vacío
             )
             
             self._cleaned_rows = len(df)

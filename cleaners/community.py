@@ -280,12 +280,17 @@ class CommunityCleaner(BaseFileCleaner):
         self.logger.info("✓ issuerSubscriberID e issuerMemberID formateados con padding")
         
         # ====================================================================
-        # 6.5. MANTENER primaryContact COMO FLOAT64
+        # 6.5. CONVERTIR primaryContact A STRING Y LIMPIAR DECIMAL
         # ====================================================================
         if 'primaryContact' in df.columns:
-            self.logger.info("\n6.5. Ajustando primaryContact a float64...")
-            df['primaryContact'] = pd.to_numeric(df['primaryContact'], errors='coerce').astype('float64')
-            self.logger.info("✓ primaryContact convertido a float64")
+            self.logger.info("\n6.5. Limpiando primaryContact...")
+            # Primero convertir a string para poder manipular
+            df['primaryContact'] = df['primaryContact'].astype(str)
+            # Eliminar el .0 al final
+            df['primaryContact'] = df['primaryContact'].str.replace(r'\.0$', '', regex=True)
+            # Reemplazar 'nan' con None
+            df['primaryContact'] = df['primaryContact'].replace(['nan', 'None', ''], None)
+            self.logger.info("✓ primaryContact limpiado (sin decimal)")
         
         # ====================================================================
         # 6.6. CONVERTIR memberDOB AL FORMATO ISO (YYYY-MM-DDTHH:MM:SS)
@@ -336,6 +341,30 @@ class CommunityCleaner(BaseFileCleaner):
         self.logger.info("\n9. Reordenando columnas según especificación...")
         df = df[self.COLUMN_ORDER]
         self.logger.info(f"✓ {len(self.COLUMN_ORDER)} columnas ordenadas correctamente")
+        
+        # ====================================================================
+        # 10. FORZAR COLUMNAS VACÍAS A STRING (NO FLOAT64)
+        # ====================================================================
+        self.logger.info("\n10. Convirtiendo columnas vacías a string...")
+        
+        # Estas columnas DEBEN ser string, no float64
+        string_columns = [
+            'brokerName',
+            'effectiveDate',
+            'memberFolderCreationDate',
+            'memberCreationDate',
+            'brokerPolicyStatus',
+            'city',
+            'memberPlanEndDate'
+        ]
+        
+        for col in string_columns:
+            if col in df.columns:
+                # Convertir a string, reemplazar 'nan' con None
+                df[col] = df[col].astype(str)
+                df[col] = df[col].replace(['nan', 'None', ''], None)
+        
+        self.logger.info(f"✓ {len(string_columns)} columnas forzadas a string")
         
         # ====================================================================
         # RESUMEN FINAL

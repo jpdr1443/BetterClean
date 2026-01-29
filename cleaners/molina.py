@@ -12,6 +12,8 @@ class MolinaCleaner(BaseFileCleaner):
     Limpiador para archivos del carrier Molina.
     
     Características:
+    - Maneja columnas duplicadas (State -> State.1)
+    - Elimina columna Relationship si existe (no está en el esquema)
     - Estandariza formato de fechas a MM/DD/YYYY
     - Ordena columnas según especificación
     - Limpia y valida datos
@@ -83,6 +85,11 @@ class MolinaCleaner(BaseFileCleaner):
         self.logger.info("Iniciando limpieza de archivo Molina...")
         
         # ====================================================================
+        # 0. MANEJAR COLUMNAS DUPLICADAS Y EXTRAS (NUEVO)
+        # ====================================================================
+        df = self._handle_duplicate_columns(df)
+        
+        # ====================================================================
         # 1. VERIFICAR Y NORMALIZAR NOMBRES DE COLUMNAS
         # ====================================================================
         df = self._normalize_column_names(df)
@@ -121,6 +128,40 @@ class MolinaCleaner(BaseFileCleaner):
         
         return df
     
+    def _handle_duplicate_columns(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Maneja columnas duplicadas y extras específicas de Molina OKM.
+        - Renombra la segunda columna 'State' a 'State.1'
+        - Elimina la columna 'Relationship' si existe
+        """
+        self.logger.info("Manejando columnas duplicadas y extras...")
+        
+        # Obtener lista de columnas
+        columns = list(df.columns)
+        
+        # Buscar y renombrar columnas State duplicadas
+        state_count = 0
+        new_columns = []
+        for col in columns:
+            if col == 'State':
+                state_count += 1
+                if state_count == 1:
+                    new_columns.append('State')
+                else:
+                    new_columns.append('State.1')
+                    self.logger.info(f"  - Columna 'State' duplicada renombrada a 'State.1'")
+            else:
+                new_columns.append(col)
+        
+        df.columns = new_columns
+        
+        # Eliminar columna Relationship si existe (no está en el esquema)
+        if 'Relationship' in df.columns:
+            df = df.drop(columns=['Relationship'])
+            self.logger.info(f"  - Columna 'Relationship' eliminada (no está en el esquema)")
+        
+        return df
+    
     def _normalize_column_names(self, df: pd.DataFrame) -> pd.DataFrame:
         """
         Normaliza los nombres de columnas (elimina espacios extra, etc.)
@@ -130,15 +171,18 @@ class MolinaCleaner(BaseFileCleaner):
         # Eliminar espacios al inicio y final de nombres de columnas
         df.columns = df.columns.str.strip()
         
-        # Verificar columnas faltantes
+        # Verificar columnas faltantes y agregarlas
         missing_columns = set(self.COLUMN_ORDER) - set(df.columns)
         if missing_columns:
-            self.logger.warning(f"Columnas faltantes en el archivo: {missing_columns}")
+            self.logger.warning(f"Columnas faltantes (se agregarán con None): {missing_columns}")
+            for col in missing_columns:
+                df[col] = None
+            self.logger.info(f"  - {len(missing_columns)} columnas agregadas")
         
         # Verificar y eliminar columnas extra
         extra_columns = set(df.columns) - set(self.COLUMN_ORDER)
         if extra_columns:
-            self.logger.info(f"Columnas adicionales encontradas (seran eliminadas): {extra_columns}")
+            self.logger.info(f"Columnas adicionales encontradas (serán eliminadas): {extra_columns}")
             df = df.drop(columns=list(extra_columns))
             self.logger.info(f"  - {len(extra_columns)} columnas eliminadas")
         
@@ -287,6 +331,7 @@ class MolinaCleaner(BaseFileCleaner):
     def _validate_data_integrity(self, df: pd.DataFrame) -> pd.DataFrame:
         """
         Realiza validaciones de integridad de datos.
+        Solo elimina filas completamente vacías (NO elimina duplicados).
         """
         self.logger.info("Validando integridad de datos...")
         
@@ -299,18 +344,7 @@ class MolinaCleaner(BaseFileCleaner):
         if empty_rows_removed > 0:
             self.logger.info(f"  - Filas completamente vacías eliminadas: {empty_rows_removed}")
         
-        # Eliminar duplicados completos (todas las columnas iguales)
-        initial_rows = len(df)
-        df = df.drop_duplicates()
-        duplicates_removed = initial_rows - len(df)
-        
-        if duplicates_removed > 0:
-            self.logger.info(f"  - Duplicados completos eliminados: {duplicates_removed}")
-        
-        # Validaciones opcionales (puedes descomentar si necesitas)
-        # Ejemplo: eliminar registros sin Subscriber_ID
-        # if 'Subscriber_ID' in df.columns:
-        #     df = df[df['Subscriber_ID'].notna()]
+        # NO eliminar duplicados (mantener todas las filas)
         
         return df
     
@@ -321,18 +355,11 @@ class MolinaCleaner(BaseFileCleaner):
         """
         self.logger.info("Reordenando columnas...")
         
-        # Filtrar solo las columnas que existen
+        # Filtrar solo las columnas que existen y están en COLUMN_ORDER
         existing_columns = [col for col in self.COLUMN_ORDER if col in df.columns]
         
-        # Agregar columnas extra al final si existen
-        extra_columns = [col for col in df.columns if col not in self.COLUMN_ORDER]
+        df = df[existing_columns]
         
-        final_order = existing_columns + extra_columns
-        
-        df = df[final_order]
-        
-        self.logger.info(f"  - Columnas ordenadas: {len(existing_columns)} estándar")
-        if extra_columns:
-            self.logger.info(f"  - Columnas adicionales al final: {extra_columns}")
+        self.logger.info(f"  - {len(existing_columns)} columnas ordenadas")
         
         return df
